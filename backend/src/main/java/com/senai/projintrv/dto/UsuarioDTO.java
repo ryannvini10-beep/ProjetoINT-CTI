@@ -1,36 +1,41 @@
 package com.senai.projintrv.dto;
 
+import com.senai.projintrv.models.Usuario;
+
 public class UsuarioDto {
 
+    private Long id;
     private String nome;
     private String login;
+    private String email;
     private String senha;
 
-    // Correção: o construtor deve se chamar UsuarioDtos (igual ao nome da classe)
     public UsuarioDto() {
     }
 
-    public String getNome() {
-        return nome;
+    public static UsuarioDto de(Usuario usuario) {
+        UsuarioDto dto = new UsuarioDto();
+        dto.setId(usuario.getId());
+        dto.setNome(usuario.getNome());
+        // Se a sua model usar getLogin() ou getEmail(), ajustamos aqui
+        dto.setLogin(usuario.getEmail() != null ? usuario.getEmail() : usuario.getNome());
+        dto.setEmail(usuario.getEmail());
+        return dto;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    // Getters e Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public String getLogin() {
-        return login;
-    }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public void setLogin(String login) {
-        this.login = login;
-    }
+    public String getLogin() { return login; }
+    public void setLogin(String login) { this.login = login; }
 
-    public String getSenha() {
-        return senha;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
+    public String getSenha() { return senha; }
+    public void setSenha(String senha) { this.senha = senha; }
 }

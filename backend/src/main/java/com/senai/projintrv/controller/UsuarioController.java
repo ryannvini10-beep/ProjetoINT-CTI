@@ -1,6 +1,6 @@
 package com.senai.projintrv.controller;
 
-import com.senai.projintrv.dto.UsuarioDTO;
+import com.senai.projintrv.dto.UsuarioDto;
 import com.senai.projintrv.models.Usuario;
 import com.senai.projintrv.service.UsuarioService;
 
@@ -20,58 +20,48 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-
     // CREATE
     @PostMapping
     public ResponseEntity<Usuario> criar(
-            @RequestBody UsuarioDTO dto) {
+            @RequestBody UsuarioDto dto) {
 
-        Usuario usuario = usuarioService.criar(dto);
+        Usuario usuario = usuarioService.salvar(dto);
 
         return ResponseEntity.ok(usuario);
     }
 
-
     // READ - listar todos
     @GetMapping
     public ResponseEntity<List<Usuario>> listarTodos() {
-
         return ResponseEntity.ok(
                 usuarioService.listarTodos()
         );
     }
 
-
     // READ - buscar por id
     @GetMapping("/{id}")
     public ResponseEntity<Usuario> buscarPorId(
             @PathVariable Long id) {
-
         return ResponseEntity.ok(
                 usuarioService.buscarPorId(id)
         );
     }
 
-
     // UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<Usuario> atualizar(
             @PathVariable Long id,
-            @RequestBody UsuarioDTO dto) {
-
+            @RequestBody UsuarioDto dto) {
         return ResponseEntity.ok(
                 usuarioService.atualizar(id, dto)
         );
     }
 
-
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(
             @PathVariable Long id) {
-
         usuarioService.excluir(id);
-
         return ResponseEntity.noContent().build();
     }
 }

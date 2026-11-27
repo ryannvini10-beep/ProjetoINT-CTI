@@ -1,4 +1,3 @@
-
 <template>
   <main class="min-h-screen w-full bg-white">
 
@@ -282,9 +281,10 @@
             <!-- BOTÃO CADASTRAR -->
             <button
               type="submit"
-              class="mt-2 h-11 w-full rounded-md bg-[#2563EB] text-sm font-semibold text-white transition hover:bg-[#0EA5E9] active:scale-[0.99]"
+              :disabled="carregando"
+              class="mt-2 h-11 w-full rounded-md bg-[#2563EB] text-sm font-semibold text-white transition hover:bg-[#0EA5E9] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Criar minha conta
+              {{ carregando ? 'Cadastrando...' : 'Criar minha conta' }}
             </button>
 
           </form>
@@ -327,6 +327,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { authService, mensagemDeErro } from '../services/api'
 
 const router = useRouter()
 
@@ -337,8 +338,9 @@ const confirmarSenha = ref('')
 const mostrarSenha = ref(false)
 const aceitouTermos = ref(false)
 const erro = ref('')
+const carregando = ref(false)
 
-function cadastrar() {
+async function cadastrar() {
   erro.value = ''
 
   if (nome.value.trim().length < 3) {
@@ -361,14 +363,21 @@ function cadastrar() {
     return
   }
 
-  // A interface está pronta, mas a criação real da conta
-  // depende da integração com uma API/backend.
-  alert(
-    'Os dados foram validados na tela. Para concluir o cadastro, é necessário conectar o sistema ao serviço de autenticação.'
-  )
+  carregando.value = true
 
-  // Não salva senha nem cria uma conta falsa no navegador.
-  // Após integrar o backend, redirecione ao login quando
-  // o servidor confirmar o cadastro.
+  try {
+    await authService.cadastrar({
+      nome: nome.value,
+      email: email.value,
+      senha: senha.value,
+    })
+
+    alert('Cadastro realizado com sucesso! Faça login para continuar.')
+    router.push('/login')
+  } catch (err) {
+    erro.value = mensagemDeErro(err)
+  } finally {
+    carregando.value = false
+  }
 }
 </script>
